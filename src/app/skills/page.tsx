@@ -1,0 +1,139 @@
+"use client";
+import { motion } from "framer-motion";
+import {
+  Terminal,
+  Database,
+  Wrench,
+  Cpu,
+  Layers,
+  Globe,
+  Zap,
+} from "lucide-react";
+
+const skillCategories = [
+  {
+    title: "Mobile Development",
+    icon: <Layers className="text-brand" />,
+    description: "Cross-platform mobile apps (Flutter) and native integrations.",
+    skills: ["Flutter", "Dart", "Java", "GPS Integration", "Firebase"],
+    color: "from-green-500/20 to-transparent",
+  },
+  {
+    title: "Backend & Databases",
+    icon: <Database className="text-brand" />,
+    description: "Server-side development, APIs and data management.",
+    skills: ["Node.js", "PHP", "SQL", "MySQL", "MongoDB", "REST APIs"],
+    color: "from-emerald-500/20 to-transparent",
+  },
+  {
+    title: "Web & CMS",
+    icon: <Wrench className="text-brand" />,
+    description: "Responsive web apps and content management systems.",
+    skills: ["HTML/CSS", "JavaScript", "WordPress", "Bootstrap", "E-commerce"],
+    color: "from-green-600/20 to-transparent",
+  },
+  {
+    title: "IoT & Embedded",
+    icon: <Cpu className="text-brand" />,
+    description: "Hardware integration and embedded systems for IoT projects.",
+    skills: ["Arduino", "C", "Sensors", "Embedded Systems"],
+    color: "from-emerald-500/20 to-transparent",
+  },
+  {
+    title: "Security & Networking",
+    icon: <Terminal className="text-brand" />,
+    description: "Network security, AD infrastructure and defensive measures.",
+    skills: [
+      "Network Security",
+      "pfSense",
+      "Active Directory",
+      "MSSQL",
+      "Attack Surface Analysis",
+    ],
+    color: "from-green-700/20 to-transparent",
+  },
+];
+
+const TechFeature = [
+  { icon: <Terminal />, text: "Full-Stack Dev" },
+  { icon: <Zap />, text: "Performance" },
+  { icon: <Globe />, text: "Mobile & IoT" },
+  { icon: <Cpu />, text: "Security-Focused" },
+];
+
+export default function SkillsPage() {
+  return (
+    <section className="py-24 bg-transparent relative">
+      <div className="mx-auto px-6">
+        {/* Header */}
+        <div className="mb-16">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="text-5xl font-bold flex items-center gap-4 mb-14"
+          >
+            <span className="text-4xl font-bold text-brand">Toolkit</span>
+            <div className="h-[1px] bg-brand/20 flex-grow" />
+          </motion.h2>
+          <p className="text-center text-lg">
+            A comprehensive overview of my technical stack and the tools I use
+            to bring digital ideas to life.
+          </p>
+        </div>
+
+        {/* skill grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+          {skillCategories.map((cat, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.1 }}
+              className={`relative overflow-hidden p-8 rounded-2xl border border-brand/30 bg-gradient-to-br ${cat.color} backdrop-blur-sm `}
+            >
+              <div className="mb-6 p-3 w-fit rounded-2xl bg-gradient-to-br from-emerald-500/20 to-transparent backdrop-blur-sm border border-brand/30">
+                {cat.icon}
+              </div>
+              <h3 className="text-2xl font-bold mb-3">{cat.title}</h3>
+              <p className="text-sm mb-6 leading-relaxed">{cat.description}</p>
+
+              <div className="flex flex-wrap gap-2 mt-auto">
+                {cat.skills.map((skill, idx) => (
+                  <motion.span
+                    key={skill}
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: idx * 0.1 }}
+                    whileHover={{ scale: 1.05 }}
+                    title={skill}
+                    className="px-3 py-1 text-xs font-mono bg-brand/30 border border-white/5 rounded-full group-hover:text-brand group-hover:border-brand/30 transition-colors cursor-default"
+                  >
+                    {skill}
+                  </motion.span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Featured Tech Highlight */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {TechFeature.map((data, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.1 }}
+              whileHover={{ scale: 1.05 }}
+              title={data.text}
+              className="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-transparent backdrop-blur-sm border border-brand/30 transition-colors group"
+            >
+              <div className="text-brand ">{data.icon}</div>
+              <span className="font-medium text-sm">{data.text}</span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
