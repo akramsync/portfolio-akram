@@ -62,6 +62,12 @@ const HomePage = () => {
             My Projects
           </a>
           <a
+            href="#education"
+            className="border border-brand/30 hover:bg-gradient-to-br from-emerald-500/20 to-transparent backdrop-blur-sm px-8 py-3 rounded-full font-bold hover:scale-105 transition-transform cursor-pointer"
+          >
+            Education
+          </a>
+          <a
             href="#contact"
             className="border border-brand/30 hover:bg-gradient-to-br from-emerald-500/20 to-transparent backdrop-blur-sm px-8 py-3 rounded-full font-bold hover:scale-105 transition-transform cursor-pointer"
           >

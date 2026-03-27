@@ -25,22 +25,31 @@ export default function ContactPage() {
     setIsSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
-    formData.append("access_key", process.env.NEXT_PUBLIC_WEB3KEY!);
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const subject = formData.get("subject") as string;
+    const message = formData.get("message") as string;
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        body: formData,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, subject, message }),
       });
+
+      const data = await response.json();
 
       if (response.ok) {
         toast.success("Message sent! I'll get back to you soon.");
         (e.target as HTMLFormElement).reset();
       } else {
-        toast.warning("Something went wrong. Please try again.");
+        toast.error(data.error || "Failed to send message. Please try again.");
       }
     } catch (error) {
       toast.error("Network error. Please check your connection.");
+      console.error("Error:", error);
     } finally {
       setIsSubmitting(false);
     }
@@ -109,7 +118,6 @@ export default function ContactPage() {
             className="bg-gradient-to-br from-emerald-500/20 to-transparent backdrop-blur-sm border border-brand/30 p-4 md:p-8 rounded-2xl backdrop-blur-sm"
           >
             <form onSubmit={handleSubmit} className="space-y-5">
-              <input type="hidden" name="to" value="akram@tbolba.com" />
               <div className="grid md:grid-cols-2 gap-5">
                 <InputGroup
                   label="Name"
@@ -163,10 +171,7 @@ export default function ContactPage() {
               </button>
             </form>
             <p className="mt-4 text-sm opacity-70">
-              Messages submitted here are forwarded via Web3Forms (or your configured
-              mail provider). To receive messages at <strong>akram@tbolba.com</strong>,
-              ensure your Web3Forms access key is configured to deliver to that address,
-              or ask me to implement a server-side email sender (SendGrid / SMTP).
+              ✅ Your messages are sent directly to <strong>akram@tbolba.com</strong> using SendGrid. You will receive a confirmation email immediately.
             </p>
           </motion.div>
         </div>

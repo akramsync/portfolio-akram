@@ -48,14 +48,42 @@ const projects = [
       "https://res.cloudinary.com/dom5hc3su/image/upload/v1770565002/3_gr7lxv.png",
   },
   {
-    title: "GazRadon Quebec",
+    title: "Cyber Security Infrastructure",
     description:
-      "An internal application for gas monitoring and management. Built with modern web technologies for reliable tracking and reporting of radon levels.",
-    tech: ["PHP", "Bootstrap", "JavaScript", "MySQL", "HTML/CSS", "Responsive UI"],
-    
-    live: "https://gazradonquebec.com",
-    image:
-      "https://res.cloudinary.com/darmatnf2/image/upload/v1761028243/Currency_Converter2_xi1lkh.png",
+      "Designed and audited a multi-domain Active Directory infrastructure with trust relationships, MSSQL trusted links, and AD CS. Performed internal attack surface analysis including LLMNR poisoning and privilege escalation. Hardened the network perimeter using pfSense with VPN tunnels, restricted SSH, and web filtering across LAN/WAN/DMZ zones.",
+    tech: [
+      "Active Directory", "pfSense", "VPN",
+      "AD CS", "MSSQL", "LLMNR", "Network Security",
+    ],
+    live: "",
+    image: "https://res.cloudinary.com/dom5hc3su/image/upload/v1774652335/Infrastructure_de_cybers%C3%A9curit%C3%A9_avanc%C3%A9e_zp8y90.png",
+  },
+  {
+    title: "IoT Climate Monitor",
+    description:
+      "End-to-end IoT system for real-time temperature and humidity monitoring in refrigerated trucks, poultry buildings, and large farms. Developed the full stack: embedded firmware on Arduino sensors, a Node.js backend for data ingestion, and a Flutter mobile app for live visualization and alerts. Currently seeking sponsors to scale to production.",
+    tech: [
+      "Flutter", "Node.js", "Arduino",
+      "IoT", "Sensors", "Embedded Systems", "Hardware",
+    ],
+    live: "https://github.com/akramsync/pfe",
+    image: "https://res.cloudinary.com/dom5hc3su/image/upload/v1774652615/ChatGPT_Image_28_mars_2026_00_03_15_rrcpth.png",
+  },
+  {
+    title: "Shotzfilm",
+    description:
+      "Designed and developed a full e-commerce website for a film and photography brand based in Germany. Custom WordPress theme, structured product catalog, and checkout optimization for an international customer base.",
+    tech: ["WordPress", "WooCommerce", "E-commerce", "UI/UX"],
+    live: "https://shotzfilm.de/",
+    image: "https://res.cloudinary.com/dom5hc3su/image/upload/v1774652456/Capture_d_%C3%A9cran_2026-03-28_000029_zbgjcz.png",
+  },
+  {
+    title: "Kris Translation",
+    description:
+      "Built a professional e-commerce website for a translation services company. Service catalog pages, a quote request flow, and a clean multilingual-ready layout tailored to a professional services audience.",
+    tech: ["WordPress", "WooCommerce", "E-commerce", "Multilingual"],
+    live: "https://kristranslation.com/",
+    image: "https://res.cloudinary.com/dom5hc3su/image/upload/v1774652457/Capture_d_%C3%A9cran_2026-03-27_235925_uhohig.png",
   },
 ];
 
